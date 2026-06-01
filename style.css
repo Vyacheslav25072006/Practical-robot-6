@@ -1,0 +1,386 @@
+/* ==========================================================================
+   1. Геймерська темна палітра та глобальні стилі
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: #0b0f19; /* Глибокий темно-синій */
+    color: #e2e8f0;
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.wrapper {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Назви брендів з неоновим акцентом */
+span {
+    color: #00f0ff; /* Неоновий циан */
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+
+/* ==========================================================================
+   2. Шапка та Адаптивна навігація (Cyberpunk style)
+   ========================================================================== */
+.game-header {
+    background-color: #111827;
+    border-bottom: 2px solid #1f2937;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    height: 80px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.logo a {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.nav-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.menu-list {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.menu-link {
+    color: #9ca3af;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.menu-link:hover, .menu-item.active .menu-link {
+    color: #00f0ff;
+    background: rgba(0, 240, 255, 0.05);
+    border-radius: 4px;
+}
+
+/* Випадаюче меню жанрів */
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 45.5%;
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    min-width: 120px;
+    list-style: none;
+    padding: 10px 0;
+    border-radius: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+}
+
+.submenu a {
+    display: block;
+    padding: 10px 20px;
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.submenu a:hover {
+    color: #fff;
+    background-color: #1f2937;
+}
+
+.menu-item:hover .submenu, .menu-item.submenu-open .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(5px);
+}
+
+/* Рядок пошуку */
+.search-box {
+    display: flex;
+}
+
+.search-input {
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    padding: 8px 14px;
+    color: #fff;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+}
+
+.search-button {
+    background-color: #00f0ff;
+    color: #0b0f19;
+    font-weight: bold;
+    border: none;
+    padding: 0 15px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+/* Бургер-кнопка */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.burger-menu span {
+    width: 100%;
+    height: 3px;
+    background-color: #00f0ff;
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+.burger-menu.active span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+.burger-menu.active span:nth-child(2) { opacity: 0; }
+.burger-menu.active span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+
+/* ==========================================================================
+   3. Основна сітка Flexbox
+   ========================================================================== */
+.main-content {
+    margin: 40px 0;
+    flex: 1;
+}
+
+.main-grid {
+    display: flex;
+    gap: 40px;
+}
+
+.store-section {
+    flex: 3;
+}
+
+.store-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #1f2937;
+    padding-bottom: 15px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    background: #1f2937;
+    color: #9ca3af;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: #00f0ff;
+    color: #0b0f19;
+}
+
+/* Сайдбар */
+.game-sidebar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.sidebar-widget {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.server-status {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.server-status li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.status-indicator.online { background-color: #10b981; box-shadow: 0 0 8px #10b981; }
+.status-indicator.offline { background-color: #ef4444; }
+.patch-text { color: #9ca3af; margin-top: 10px; font-size: 0.95rem; }
+
+/* ==========================================================================
+   4. Сітка ігрових карток
+   ========================================================================== */
+.games-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.game-card {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 8px;
+    overflow: hidden;
+    flex: 1 1 calc(50% - 13px); /* 2 в ряд */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    border-color: #00f0ff;
+}
+
+.card-preview-box {
+    background: linear-gradient(135deg, #1f2937, #111827);
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #374151;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.game-genre {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #00f0ff;
+    margin-bottom: 5px;
+    display: inline-block;
+}
+
+.card-info h3 { margin-bottom: 10px; color: #fff; }
+.card-info p { color: #9ca3af; font-size: 0.9rem; }
+
+.card-action {
+    padding: 0 20px 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.game-price { font-size: 1.2rem; font-weight: bold; color: #fff; }
+.buy-btn {
+    background-color: transparent;
+    border: 1px solid #00f0ff;
+    color: #00f0ff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.buy-btn:hover { background: #00f0ff; color: #0b0f19; }
+.game-card.unavailable { opacity: 0.4; }
+.buy-btn:disabled { border-color: #4b5563; color: #4b5563; cursor: not-allowed; }
+
+/* ==========================================================================
+   5. Футер
+   ========================================================================== */
+.game-footer {
+    background-color: #090d16;
+    border-top: 2px solid #1f2937;
+    padding: 40px 0 20px 0;
+    margin-top: auto;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    border-bottom: 1px solid #1f2937;
+    padding-bottom: 25px;
+}
+
+.footer-about h4, .footer-contacts h4 { color: #fff; margin-bottom: 15px; }
+.footer-contacts a { color: #00f0ff; text-decoration: none; }
+.footer-bottom { text-align: center; padding-top: 20px; color: #4b5563; font-size: 0.85rem; }
+
+/* ==========================================================================
+   6. Адаптивність (Медіа-запити)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .game-card { flex: 1 1 100%; } /* 1 картка в ряд на середніх екранах */
+}
+
+@media (max-width: 768px) {
+    .burger-menu { display: flex; }
+    
+    .nav-wrapper {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background-color: #111827;
+        flex-direction: column;
+        padding: 40px;
+        align-items: flex-start;
+        transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-wrapper.open { left: 0; }
+    .menu-list { flex-direction: column; width: 100%; }
+    .submenu { position: relative; display: none; box-shadow: none; border: none; padding-left: 20px; }
+    .menu-item.submenu-open .submenu { display: block; }
+    .search-box { width: 100%; }
+    .search-input { width: 100%; }
+
+    .main-grid, .footer-grid { flex-direction: column; }
+    .game-sidebar { order: -1; } /* Сайдбар переноситься наверх */
+}

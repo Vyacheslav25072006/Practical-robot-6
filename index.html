@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CyberSpace — цифровий всесвіт комп'ютерних ігор. Переглядай останні релізи та новини.">
+    <title>CyberSpace — Ігровий Каталог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="game-header" role="banner">
+        <div class="wrapper header-container">
+            <div class="logo">
+                <a href="#">CYBER<span>SPACE</span></a>
+            </div>
+
+            <button class="burger-menu" id="burger-btn" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-wrapper" id="main-nav">
+                <nav aria-label="Головне меню">
+                    <ul class="menu-list">
+                        <li class="menu-item active"><a href="#" class="menu-link">Магазин</a></li>
+                        <li class="menu-item has-submenu" id="submenu-parent">
+                            <a href="#" class="menu-link" id="submenu-link" aria-haspopup="true" aria-expanded="false">Жанри</a>
+                            <ul class="submenu">
+                                <li><a href="#" data-genre="Action">Action</a></li>
+                                <li><a href="#" data-genre="RPG">RPG</a></li>
+                                <li><a href="#" data-genre="Horror">Horror</a></li>
+                            </ul>
+                        </li>
+                        <li class="menu-item"><a href="#news-section" class="menu-link">Новини</a></li>
+                        <li class="menu-item"><a href="#footer-section" class="menu-link">Підтримка</a></li>
+                    </ul>
+                </nav>
+
+                <form class="search-box" action="#" method="get" role="search">
+                    <input class="search-input" type="search" id="game-search" placeholder="Пошук гри..." aria-label="Пошук ігор">
+                    <button class="search-button" type="submit">GO</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="wrapper main-grid">
+            
+            <section class="store-section">
+                <div class="store-header">
+                    <h2>Популярні ігри</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Всі</button>
+                        <button class="filter-btn" data-filter="Action">Action</button>
+                        <button class="filter-btn" data-filter="RPG">RPG</button>
+                        <button class="filter-btn" data-filter="Horror">Horror</button>
+                    </div>
+                </div>
+
+                <div class="games-grid" id="games-container">
+                    </div>
+            </section>
+
+            <aside class="game-sidebar" aria-label="Додатково">
+                <div class="sidebar-widget">
+                    <h3>Статус серверів</h3>
+                    <ul class="server-status">
+                        <li><span class="status-indicator online"></span> EU West — Стабільний</li>
+                        <li><span class="status-indicator online"></span> UA East — Стабільний</li>
+                        <li><span class="status-indicator offline"></span> Тестовий — Офлайн</li>
+                    </ul>
+                </div>
+
+                <div id="news-section" class="sidebar-widget">
+                    <h3>Останній патч</h3>
+                    <p class="patch-text">Оновлення системи безпеки репозиторію. Оптимізовано завантаження ассетів через асинхронні JS скрипти.</p>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer id="footer-section" class="game-footer">
+        <div class="wrapper footer-grid">
+            <div class="footer-about">
+                <h4>CYBER<span>SPACE</span></h4>
+                <p>Платформа створена в рамках вивчення сучасних технологій веб-інтерфейсів.</p>
+            </div>
+            <div class="footer-contacts">
+                <h4>Зв'язок</h4>
+                <address>
+                    <p>Support: <a href="mailto:support@cyberspace.com">support@cyberspace.com</a></p>
+                    <p>Київ, Україна</p>
+                </address>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CyberSpace Hub. Лабораторна робота з кросплатформової верстки.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
